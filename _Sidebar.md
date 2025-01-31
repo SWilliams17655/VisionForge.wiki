@@ -1,0 +1,1 @@
+For the full article on this topic please reference this post on <a href="https://medium.com/@sean.williams.3/applying-computer-vision-to-help-defeat-illegal-fishing-336725d7b256">Medium</a>.
