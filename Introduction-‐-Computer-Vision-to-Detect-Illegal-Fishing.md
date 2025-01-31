@@ -41,12 +41,12 @@ Next, we must ensure quality control for our dataset and have policy measures to
 With quality training data and a Fast R-CNN in place, we begin the training process. Isolating training data from test and validation, we batch and pass images through the training process. With each pass, the algorithm becomes more accurate, but a continuous limitation is the small size of the dataset. Without more data, the algorithm will not reach the accuracy you see in Figure 3, but it is still possible to train a reliable algorithm as shown in Figure 4. With less than a second per image, the Fast R-CNN scans the image producing the product below on a test set. Green boxes are higher confidence detections where the algorithm detected a vessel. Red is lower confidence, but still passed the algorithms classification threshold.
 
 <p align="center">
-<img src="https://github.com/SWilliams17655/SAT-SCAN/blob/main/assets/Example.jpg" alt="Image" width="650" height="300">
+<img src="https://github.com/SWilliams17655/SAT-SCAN/blob/main/assets/Example.jpg" alt="Image" width="500" height="300">
 </p>
 
 Even with a small dataset, by combining quality control measures, we can train Fast R-CNN to detect most maritime vessels in an image as shown in Figure 4. Things to note about the example in Figure 4 though is the connex container in the upper left classified as a ship also known as a false positive. Another example is the ship in the lower center which was not classified as a ship known as a false negative. Finally, of note is that when objects are close together, as are the ships on the left side, the region proposal algorithm combines them into a single region and the classifier combines them all into a single object. Ultimately, a key takeaway for the detection of illegal fishing is that it is feasible for Fast R-CNN to detect ships in satellite images, but we require more data to improve accuracy.
 
-Conclusion & Takeaways − Data Architecture is Foundational to Success
+<h2>Conclusion & Takeaways − Data Architecture is Foundational to Success</h2>
 
 Even with a small dataset, Fast R-CNN still achieved impressive results. It is feasible to apply a Fast R-CNN for object detection to isolate satellite images filtering those with possible illegal fishing vessels and reducing the time humans must review imagery. The example and prototype shown here demonstrate the feasibility of the concept, but scaling this concept requires we consider there three key takeaways:
 
@@ -54,14 +54,4 @@ Must start with a sufficient training dataset: Any organization applying statist
 Must have a quality control policy for training data: Training data is the lifeblood of an algorithm's accuracy. A quality control policy must establish the right and left bounds of training data and the algorithm’s scope. It must acknowledge and address biases in the data, data scope, and quality control metrics.
 Must capture new training data to adapt: The algorithm’s environment will change; the algorithm should adapt. An organization’s training dataset must be a living entity that continues to grow by establishing processes that improve the training dataset. For example, if the Fast R-CNN presented above were sent to detect IUU activity in the Baltic Sea, it would perform poorly due to biases in our data. As humans detect false positive and negative events, those images should be fed back to the training dataset through a quality control process. With time, the algorithm’s accuracy will improve and the algorithm will adapt to the environment.
 
-Figure 5: Flow Diagram to Update Training Data (Author’s Photo)
 In conclusion, the integration of commercial satellite imagery with Fast R-CNN offers an opportunity to leverage technology to detect illegal fishing activities in EEZ. By training algorithms with quality datasets and building algorithms on a foundation with robust data architectures, we can design algorithms that accurately detect maritime vessels allowing us to more efficiently address the challenge of illegal, unreported, and unregulated fishing.
-
-References
-
-United Nations. [Convention on the Law of the Sea](https://www.un.org/depts/los/convention_agreements/texts/unclos/part5.htm).
-NOAA. [Understanding Illegal, Unreported, and Unregulated Fishing](https://www.fisheries.noaa.gov/insight/understanding-illegal-unreported-and-unregulated-fishing).
-Darius Lam, Richard Kuzma, Kevin McGee, Samuel Dooley, Michael Laielli, Matthew Klaric, Yaroslav Bulatov, Brendan McCord (2018). xView: Objects in Context in Overhead Imagery, https://arxiv.org/abs/1802.07856v1
-Elgendy M. (2020). Deep Learning for Vision Systems. Manning Publications.
-Ross Girshick (2015). Fast R-CNN, https://doi.org/10.48550/arXiv.1504.08083
-Tsung-Yi Lin, Michael Maire, Serge Belongie, Lubomir Bourdev, Ross Girshick, James Hays, Pietro Perona, Deva Ramanan, C. Lawrence Zitnick, Piotr Doll´ ar (2015). Microsoft COCO: Common Objects in Context, https://arxiv.org/pdf/1405.0312
