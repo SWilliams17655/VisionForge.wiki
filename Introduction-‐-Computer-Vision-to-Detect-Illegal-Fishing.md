@@ -5,15 +5,13 @@
 
 <p> This article will outline the three key components necessary to make that feasible: the algorithm, the training data, and the data architecture. We will first describe the Fast Region-Based Convolution Neural Network (R-CNN). Next, we will train Fast R-CNN on an available dataset of overhead images provided by the Defense Innovation Unit. We will then demonstrate whether Fast R-CNN was able to detect maritime vessels in satellite images along with the deficiencies identified. Finally, we will outline key takeaways concerning the data architecture and quality control policy necessary for the algorithm to continue improving. </p>
 
+<h2> The Algorithm − Fast R-CNN </h2>
+To a computer, the satellite image above is a three-dimensional array of integers ranging from 0 to 255 representing red, green, and blue. The challenge is how the computer draws meaning and understanding from that image discerning if it is a ship, an empty coastline, or a picture of a cat. The computer cannot accomplish that without an algorithm. R-CNN is an object detection algorithm that addresses this problem by ingesting raw images and processing them through an object detection pipeline, like the one below, identifying regions of interest and then analyzing each region to classify what object is in that region. This process involves four steps discussed below.
+
 <p align="center">
 <img src="https://github.com/SWilliams17655/SAT-SCAN/blob/main/assets/Fast R-CNN.png" alt="Image" width="650" height="300">
 </p>
 
-<h2> The Algorithm − Fast R-CNN </h2>
-To a computer, the satellite image above is a three-dimensional array of integers ranging from 0 to 255 representing red, green, and blue. The challenge is how the computer draws meaning and understanding from that image discerning if it is a ship, an empty coastline, or a picture of a cat. The computer cannot accomplish that without an algorithm. R-CNN is an object detection algorithm that addresses this problem by ingesting raw images and processing them through an object detection pipeline, like the one below, identifying regions of interest and then analyzing each region to classify what object is in that region. This process involves four steps discussed below.
-
-
-Figure 2: Region-Based Convolution Neural Network (Author’s Photo)
 As described in the book Deep Learning for Visual Systems, the first step in this process is the regional proposal, an algorithm that identifies regions of interest or boxes we want to classify. These regions represent areas of related pixels, but may or may not be a ship. Variations of the regional proposal algorithms exist, but the most common is selective search, a greedy search algorithm that combines similar pixels and textures.⁴ In overly simplistic terms, the region proposal finds regions of interest or blobs of similar pixels and isolates them telling the next step “I don’t know what it is, but there might be something here.” What is output from this first step is hundreds to thousands of regions to be analyzed.
 
 In the second step, the CNN utilizes a kernel or two-dimensional matrix of weights that slides over those regions amplifying key features (corners, edges, shapes).⁴ In the example above, the corners of conex containers, the edges of towers, and the triangle of the hull are amplified. From there, these key features are progressively combined using higher-order kernels until we reach a sufficient feature extraction to classify the object.
@@ -24,9 +22,11 @@ Once features are extracted, these key features are fed to the classifier in the
 
 In summary, a raw image is input to the algorithm, and then Fast R-CNN provides a bounding box surrounding the regions of interest, a classification for what it thinks that object is, and a numerical value for the algorithm’s confidence, as in Figure 3. There are thousands of regions in this image, but using convolutions, each is classified, and then those with confidence levels below the user-defined value are filtered. With an understanding of Fast R-CNN, we now transition to the more complicated aspect of training.
 
+<p align="center">
+<img src="https://github.com/SWilliams17655/SAT-SCAN/blob/main/assets/Fast R-CNN.png" alt="Image" width="650" height="300">
+</p>
 
-Figure 3: R-CNN Trained Using COCO Dataset (Author’s Photo)
-The Training − More Quality Data; More Accurate Object Detection
+<h2>The Training − More Quality Data; More Accurate Object Detection</h2>
 
 With that basic understanding of the Fast R-CNN algorithm, we now dive into an example using our illegal fishing problem. R-CNN is a form of statistical model and one of their biggest challenges is they require large amounts of training data to update their large network of weights. This training data is more than just images, it must also be accurately labeled by humans drawing bounding boxes over objects and classifying what is in that bounding box. These boxes must be in a format the computer can read, then we feed thousands of these images into our model.
 
@@ -40,8 +40,10 @@ Next, we must ensure quality control for our dataset and have policy measures to
 
 With quality training data and a Fast R-CNN in place, we begin the training process. Isolating training data from test and validation, we batch and pass images through the training process. With each pass, the algorithm becomes more accurate, but a continuous limitation is the small size of the dataset. Without more data, the algorithm will not reach the accuracy you see in Figure 3, but it is still possible to train a reliable algorithm as shown in Figure 4. With less than a second per image, the Fast R-CNN scans the image producing the product below on a test set. Green boxes are higher confidence detections where the algorithm detected a vessel. Red is lower confidence, but still passed the algorithms classification threshold.
 
+<p align="center">
+<img src="https://github.com/SWilliams17655/SAT-SCAN/blob/main/assets/Example.jpg" alt="Image" width="650" height="300">
+</p>
 
-Figure 4: R-CNN Trained Using DiU-X Dataset (Author’s Photo)
 Even with a small dataset, by combining quality control measures, we can train Fast R-CNN to detect most maritime vessels in an image as shown in Figure 4. Things to note about the example in Figure 4 though is the connex container in the upper left classified as a ship also known as a false positive. Another example is the ship in the lower center which was not classified as a ship known as a false negative. Finally, of note is that when objects are close together, as are the ships on the left side, the region proposal algorithm combines them into a single region and the classifier combines them all into a single object. Ultimately, a key takeaway for the detection of illegal fishing is that it is feasible for Fast R-CNN to detect ships in satellite images, but we require more data to improve accuracy.
 
 Conclusion & Takeaways − Data Architecture is Foundational to Success
